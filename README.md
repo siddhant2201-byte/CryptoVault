@@ -99,7 +99,7 @@ CoinGecko free tier allows ~10-30 requests/minute.
 The app fetches on load and auto-refreshes the dashboard every 60 seconds.
 If you hit rate limits, wait 60 seconds and refresh.
 
-## Academic Notes (for your subject)
+## Academic Notes (Advance Topics in Front End Engineering)
 
 Key concepts demonstrated:
 - **React Hooks**: useState, useEffect, useCallback, useRef, useContext
