@@ -1,0 +1,217 @@
+/* ========================================
+   CryptoVault — Global Styles
+   Aesthetic: Dark Terminal / Bloomberg Pro
+   ======================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-0: #080b0f;
+  --bg-1: #0d1117;
+  --bg-2: #131920;
+  --bg-3: #1a2332;
+  --bg-4: #1f2d3d;
+  --border: #1e2d3d;
+  --border-bright: #2a3f55;
+  --text-0: #e8f4f8;
+  --text-1: #8ba8c0;
+  --text-2: #4d6b82;
+  --text-3: #2a404f;
+  --accent: #00d4ff;
+  --accent-dim: rgba(0, 212, 255, 0.12);
+  --accent-glow: rgba(0, 212, 255, 0.04);
+  --green: #00e676;
+  --green-dim: rgba(0, 230, 118, 0.12);
+  --red: #ff3d57;
+  --red-dim: rgba(255, 61, 87, 0.12);
+  --amber: #ffaa00;
+  --amber-dim: rgba(255, 170, 0, 0.12);
+  --purple: #a855f7;
+  --purple-dim: rgba(168, 85, 247, 0.12);
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-mode {
+  --bg-0: #f0f4f8;
+  --bg-1: #ffffff;
+  --bg-2: #f7fafc;
+  --bg-3: #edf2f7;
+  --bg-4: #e2e8f0;
+  --border: #d1dce8;
+  --border-bright: #b8c9da;
+  --text-0: #0d1f2d;
+  --text-1: #3d6380;
+  --text-2: #6b8fa8;
+  --text-3: #a0b8cc;
+  --accent-dim: rgba(0, 120, 180, 0.08);
+  --accent-glow: rgba(0, 120, 180, 0.03);
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-2); }
+
+/* Selection */
+::selection { background: var(--accent-dim); color: var(--accent); }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.muted { color: var(--text-2); }
+
+/* Animations */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-in { animation: fade-in 0.4s var(--transition) both; }
+.slide-in { animation: slide-in 0.35s var(--transition) both; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+
+/* Card base */
+.card {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition);
+}
+.card:hover { border-color: var(--border-bright); }
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-bright); color: var(--text-0); background: var(--bg-3); }
+.btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.btn-accent {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-accent:hover { background: rgba(0,212,255,0.2); }
+
+/* Input */
+input, select {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text-0);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition);
+}
+input:focus, select:focus { border-color: var(--accent); }
+input::placeholder { color: var(--text-3); }
+
+/* Tag/badge */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.tag-green { background: var(--green-dim); color: var(--green); }
+.tag-red { background: var(--red-dim); color: var(--red); }
+.tag-accent { background: var(--accent-dim); color: var(--accent); }
+.tag-amber { background: var(--amber-dim); color: var(--amber); }
+
+/* Grid noise overlay on bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,212,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+ 
+/* Price flash animations (used by CoinRow) */
+@keyframes priceFlashGreen {
+  0%   { background: var(--green-dim); }
+  100% { background: transparent; }
+}
+@keyframes priceFlashRed {
+  0%   { background: var(--red-dim); }
+  100% { background: transparent; }
+}
+ 
+.price-flash-green { animation: priceFlashGreen 0.7s ease-out; }
+.price-flash-red   { animation: priceFlashRed 0.7s ease-out; }
+ 
+/* Alert input (used by PriceAlerts) */
+.alert-input:focus { border-color: var(--accent); outline: none; }
+ 
+/* Responsive column hiding */
+@media (max-width: 900px) {
+  .body-grid         { grid-template-columns: 1fr; }
+  .sidebar           { display: none; }
+}
+@media (max-width: 640px) {
+  .col-hide-sm       { display: none; }
+}
+@media (max-width: 768px) {
+  .col-hide-md       { display: none; }
+}
