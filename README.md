@@ -3,6 +3,11 @@
 A professional-grade cryptocurrency dashboard built with React.js.
 No backend required — powered by the free CoinGecko API.
 
+<img width="1919" height="1018" alt="1" src="https://github.com/user-attachments/assets/7230554a-c766-48a0-931e-ebc77b0d2993" />
+<img width="1919" height="1022" alt="5" src="https://github.com/user-attachments/assets/55eb79ba-82a7-42fb-bc5b-88f7e8f59153" />
+<img width="1919" height="1023" alt="4" src="https://github.com/user-attachments/assets/a7ac1b1a-1567-4196-a5b2-1232dc714c44" />
+<img width="1917" height="1024" alt="3" src="https://github.com/user-attachments/assets/1a856c24-c4fd-4dae-8dd2-6349055d173b" />
+
 ## Features
 
 ### Dashboard
