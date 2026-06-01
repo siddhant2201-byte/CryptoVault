@@ -34,7 +34,7 @@ export const cache = {
   clear() { Object.keys(_store).forEach(k => delete _store[k]); },
 };
 
-// ─── Cached fetch helper ─────────────────────────────────────────────────────
+
 // Returns { data, fromCache, cacheAge } so callers can report cache status
 async function cachedGet(cacheKey, url, params = {}) {
   const hit = cache.get(cacheKey);
